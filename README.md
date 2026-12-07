@@ -22,28 +22,26 @@ uv run ruff check .
 uv run ruff format --check .
 ```
 
-Testy nie potrzebują modelu spaCy ani korpusu: reguły ekstrakcji sprawdzamy na ręcznie zbudowanych drzewach zależności.
-
 ## Struktura
 
 ```text
 src/news_events/
-  schema.py          EventRecord: wspólny format wyniku
-  lexicon.py         wczytanie lexicon/triggers.toml (lemat -> typ)
-  nlp.py             ładowanie pl_core_news_lg
-  extraction.py      reguły UD: trigger, KTO (nsubj, obl:agent), CO (obj, nsubj:pass, obl)
-  classification.py  klasyfikacja typu zdania, baseline TF-IDF + regresja logistyczna
-  embeddings.py      rozszerzenie: Word2Vec na polish-news, kandydaci na triggery
-  evaluation.py      precision, recall, F1 dla pól KTO/CO
-  data.py            wczytanie i czyszczenie polish-news
-app/streamlit_app.py GUI: artykuł -> tabela rekordów + drzewa zależności (displaCy)
-scripts/             skrypty uruchamiane z linii poleceń (pobieranie danych, trening, ewaluacja)
-lexicon/triggers.toml  leksykon triggerów, edytowany przez zespół
-annotations/         ręczne oznaczenia (opis formatu w annotations/README.md)
+  schema.py          EventRecord: wspólny format rekordu wydarzenia
+  nlp.py             ładowanie modelu pl_core_news_lg
+  data.py            wczytanie i czyszczenie polish-news, podział na zdania
+  lexicon.py         wczytanie lexicon/triggers.toml
+  extraction.py      reguły na drzewie UD: trigger, KTO, CO, gdzie, kiedy
+  classification.py  klasyfikacja typu zdania, porównanie reprezentacji i modeli
+  embeddings.py      rozszerzenie: Word2Vec na polish-news
+  evaluation.py      precision, recall, F1
+app/streamlit_app.py   GUI
+scripts/               skrypty uruchamiane z linii poleceń (pobieranie danych, trening, ewaluacja)
+lexicon/triggers.toml  leksykon triggerów, na start przykłady z treści tematu
+annotations/           ręczne oznaczenia, format w annotations/README.md
 tests/
 ```
 
-Kod w `src/` nie czyta danych sam z siebie: dostaje ścieżki i obiekty od skryptów lub GUI. Dzięki temu moduły da się testować bez korpusu i modelu.
+Moduły w `src/` nie wczytują danych same: ścieżki i obiekty dostają od skryptów lub GUI. Dzięki temu da się je testować bez korpusu i modelu.
 
 `data/` i `models/` są w `.gitignore`. Wszystko, co tam ląduje, musi dać się odtworzyć skryptem z `scripts/`.
 
@@ -57,10 +55,10 @@ Kod w `src/` nie czyta danych sam z siebie: dostaje ścieżki i obiekty od skryp
 | --- | --- |
 | Reguły KTO/CO | - |
 | Miejsce i czas | - |
-| Klasyfikacja |  -  |
-| Word2Vec | funkcje treningu i kandydatów, bez skryptu treningowego |
-| Oznaczenia | puste szablony CSV |
-| GUI | tabela rekordów i drzewa zależności, typ tylko z leksykonu |
+| Klasyfikacja | - |
+| Word2Vec | - |
+| Oznaczenia | - |
+| GUI | - |
 
 ## Praca w repozytorium
 
