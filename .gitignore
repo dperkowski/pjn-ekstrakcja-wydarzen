@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Dane i modele są za duże do repozytorium; odtwarza je scripts/download_data.py i skrypty treningowe.
+data/
+models/
+
+# Oznaczone ręcznie zbiory są w annotations/ i trafiają do repozytorium.

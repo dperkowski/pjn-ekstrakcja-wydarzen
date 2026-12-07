@@ -1,0 +1,10 @@
+# Leksykon triggerów: typ zdarzenia -> lematy czasowników.
+# Startowe triggery pochodzą z treści tematu. Listę rozszerzamy ręcznie
+# i przez sąsiadów w Word2Vec (src/news_events/embeddings.py).
+
+PRZESTEPSTWO = ["zatrzymać", "aresztować", "pobić"]
+PROTEST = ["protestować", "strajkować"]
+BIZNES = ["przejąć", "połączyć", "podpisać"]
+WYPADEK = ["zderzyć", "zginąć", "ranić"]
+POLITYKA = ["mianować", "odwołać", "powołać"]
+KATASTROFA = ["płonąć", "zalać", "spłonąć"]
