@@ -55,9 +55,9 @@ Kod w `src/` nie czyta danych sam z siebie: dostaje ścieżki i obiekty od skryp
 
 | Część | Stan |
 | --- | --- |
-| Reguły KTO/CO | wersja startowa z testami; na 5 przykładach z tematu 4 rekordy zgodne, w „Złodziej ukradł portfel pasażerowi” CO = „portfel pasażerowi”, bo parser podpina celownik pod rzeczownik |
-| Miejsce i czas | do zrobienia (NER `placeName`/`date`, `obl` z przyimkiem) |
-| Klasyfikacja | baseline bez eksperymentów |
+| Reguły KTO/CO | - |
+| Miejsce i czas | - |
+| Klasyfikacja |  -  |
 | Word2Vec | funkcje treningu i kandydatów, bez skryptu treningowego |
 | Oznaczenia | puste szablony CSV |
 | GUI | tabela rekordów i drzewa zależności, typ tylko z leksykonu |
